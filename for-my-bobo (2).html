@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bobo 💖</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI,sans-serif;
+background:linear-gradient(180deg,#ffb6d9,#ff8fc7,#ffc7e8);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+.star{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:.2;transform:scale(.5)}50%{opacity:1;transform:scale(2)}}
+.card{background:rgba(255,255,255,.18);padding:24px;border-radius:24px;max-width:700px;text-align:center;backdrop-filter:blur(10px)}
+.page{display:none}
+.page.active{display:block}
+button{padding:14px 24px;border:none;border-radius:40px;margin:8px;font-size:18px;cursor:pointer}
+.yes{background:#ff006e;color:#fff}
+.no{background:#fff;color:#ff006e}
+select{padding:12px;border-radius:16px;font-size:18px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<div class="card">
+<div id="p1" class="page active">
+<h2>🥺 I'm Really Sorry Bobo 💖</h2>
+<p>I know maine galtiyan ki... mujhe dil se regret hai. Please mujhe ek chance de do. Main promise karta hoon ki tumhe hamesha smile dene ki koshish karunga. Tum meri favourite person ho. Please forgive me baby. 🥹💗</p>
+<h3>Will you please apologise me for my mistakes? 🥺🥺</h3>
+<button class="yes" id="y1">Yes 💗</button>
+<button class="no" id="n1">No 🙈</button>
+</div>
+
+<div id="p2" class="page">
+<h2>🎁 Pizza Date?</h2>
+<p>Main tumhe favourite snacks gift karunga 🍫🍟 aur hum saath me pizza kha sakte hain kya? 🥺🍕</p>
+<button class="yes" id="y2">Yes 💖</button>
+<button class="no" id="n2">No 😭</button>
+</div>
+
+<div id="p3" class="page">
+<h2>📅 Choose Our Date 💕</h2>
+<select id="date">
+<option value="">Select a Date</option>
+<option>26 August 2026 💖</option>
+<option>27 August 2026 🌷</option>
+<option>28 August 2026 🥰</option>
+<option>29 August 2026 🍕</option>
+</select>
+<br><br>
+<button class="yes" onclick="nextDate()">Done 💞</button>
+</div>
+
+<div id="p4" class="page">
+<h2>🥹 Thank You My Baby 💗</h2>
+<p>Thank you baby... tumne mujhe maaf kar diya. Main tumhara baby hoon aur tum mujhe hamesha pyaar karogi, bachha bana ke rakhogi aur kabhi chhodogi nahi. ❤️</p>
+<button class="yes" onclick="show('p5')">Continue 💕</button>
+</div>
+
+<div id="p5" class="page">
+<h1>I LOVE YOU SO SO MUCH ❤️</h1>
+<p>Tum meri duniya ho. 🥹💖</p>
+<button class="yes" onclick="document.getElementById('done').style.display='block';this.style.display='none'">
+Yes, I Love You Too ❤️ And I Forgive You 🥺
+</button>
+<h2 id="done" style="display:none">💖 YAYYY!! Thank You Bobo 🥹🌹❤️</h2>
+</div>
+</div>
+
+<script>
+for(let i=0;i<120;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDelay=Math.random()*2+"s";
+ document.body.appendChild(s);
+}
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+let s1=1,s2=1;
+n1.onclick=()=>{s1+=0.2;y1.style.transform=`scale(${s1})`;};
+y1.onclick=()=>show("p2");
+n2.onclick=()=>{s2+=0.2;y2.style.transform=`scale(${s2})`;};
+y2.onclick=()=>show("p3");
+function nextDate(){
+ if(date.value===""){alert("Baby, date choose karo na 🥺");return;}
+ show("p4");
+}
+</script>
+</body>
+</html>
